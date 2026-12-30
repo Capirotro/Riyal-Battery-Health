@@ -1,6 +1,6 @@
 # Riyal Battery Health
 
-**By KyotoByte Here**
+**By KyotoByte**
 
 A 100% free, ad-free, open-source Android battery health monitor powered by a **native Rust core** (`libriyal_core.so`), featuring **Liquid Glass** & **Minimalist** UI modes, dual-cell (2S) SuperVOOC/PD wattage detection, and an **inbuilt GitHub Releases updater**.
 
@@ -53,7 +53,7 @@ A 100% free, ad-free, open-source Android battery health monitor powered by a **
 
 ### Requirements
 - JDK 21, Gradle 8.8+, Android SDK (API 35)
-- Rust (`rustc` + Android targets: `aarch64-linux-android`, `armv7-linux-androideabi`, `x86_64-linux-android`)
+- Rust (`rustc` + Android targets: `aarch64-linux-android`, `armv7-linux-androideabi`, `x86_64-linux-android`, `i686-linux-android`)
 - Android NDK `28.2.13676358`
 
 ### 1. Test & Build Native Rust Core
@@ -64,7 +64,8 @@ NDK_BIN="$ANDROID_HOME/ndk/28.2.13676358/toolchains/llvm/prebuilt/linux-x86_64/b
 for pair in \
   "aarch64-linux-android:aarch64-linux-android26-clang:arm64-v8a" \
   "armv7-linux-androideabi:armv7a-linux-androideabi26-clang:armeabi-v7a" \
-  "x86_64-linux-android:x86_64-linux-android26-clang:x86_64"; do
+  "x86_64-linux-android:x86_64-linux-android26-clang:x86_64" \
+  "i686-linux-android:i686-linux-android26-clang:x86"; do
   IFS=: read -r TARGET CLANG ABI <<< "$pair"
   cargo build --release --manifest-path riyal-core/Cargo.toml --target "$TARGET"
   "$NDK_BIN/$CLANG" -shared -O3 -fPIC -Wl,-z,max-page-size=16384 \
@@ -76,15 +77,20 @@ for pair in \
 done
 ```
 
-### 2. Build Release APK
+### 2. Build Release APKs (Universal + ABI Splits)
 ```bash
 gradle assembleRelease --no-daemon
 ```
-Output: `app/build/outputs/apk/release/app-release.apk`
+Outputs in `app/build/outputs/apk/release/`:
+- `app-universal-release.apk` (all 4 ABIs)
+- `app-arm64-v8a-release.apk`
+- `app-armeabi-v7a-release.apk`
+- `app-x86_64-release.apk`
+- `app-x86-release.apk`
 
 ---
 
 ## Credits
 
-- Created & maintained by **KyotoByte Here**
+- Created & maintained by **KyotoByte**
 - Source: https://github.com/Capirotro/Riyal-Battery-Health

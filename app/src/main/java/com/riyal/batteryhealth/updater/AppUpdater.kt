@@ -69,19 +69,29 @@ object AppUpdater {
             val htmlUrl = json.optString("html_url", RELEASES_URL).ifBlank { RELEASES_URL }
 
             var apkUrl: String? = null
-            var apkName = "RiyalBatteryHealth-$cleanRemote.apk"
+            var apkName = "RiyalBatteryHealth-$cleanRemote-universal.apk"
             var apkSize = 0L
             val assets = json.optJSONArray("assets")
             if (assets != null) {
+                val candidates = mutableListOf<Triple<String, String, Long>>()
                 for (i in 0 until assets.length()) {
                     val asset = assets.optJSONObject(i) ?: continue
                     val name = asset.optString("name", "")
-                    if (name.endsWith(".apk", ignoreCase = true)) {
-                        apkUrl = asset.optString("browser_download_url", "").takeIf { it.isNotBlank() }
-                        apkName = name.replace(Regex("[^A-Za-z0-9._-]"), "_")
-                        apkSize = asset.optLong("size", 0L)
-                        break
+                    val urlStr = asset.optString("browser_download_url", "")
+                    if (name.endsWith(".apk", ignoreCase = true) && urlStr.isNotBlank()) {
+                        candidates += Triple(name, urlStr, asset.optLong("size", 0L))
                     }
+                }
+                val deviceAbis = Build.SUPPORTED_ABIS.orEmpty().map { it.lowercase() }
+                val matched = deviceAbis.firstNotNullOfOrNull { abi ->
+                    candidates.firstOrNull { (name, _, _) -> name.lowercase().contains(abi) }
+                }
+                    ?: candidates.firstOrNull { (name, _, _) -> name.lowercase().contains("universal") }
+                    ?: candidates.firstOrNull()
+                if (matched != null) {
+                    apkName = matched.first.replace(Regex("[^A-Za-z0-9._-]"), "_")
+                    apkUrl = matched.second
+                    apkSize = matched.third
                 }
             }
 

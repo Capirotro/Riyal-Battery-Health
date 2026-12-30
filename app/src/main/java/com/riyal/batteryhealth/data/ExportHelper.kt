@@ -262,7 +262,7 @@ object ExportHelper {
         paint.textSize = 26f
         paint.typeface = android.graphics.Typeface.DEFAULT
         val dateStr = SimpleDateFormat("MMM d, yyyy", Locale.US).format(Date())
-        canvas.drawText("KyotoByte Here • Riyal Battery Health v1.0 • $dateStr", cx, h - 104f, paint)
+        canvas.drawText("KyotoByte • Riyal Battery Health v1.0 • $dateStr", cx, h - 104f, paint)
 
         val file = File(prepareExportDir(context), "riyal_health_${timestamp()}.png")
         file.outputStream().use { out ->
