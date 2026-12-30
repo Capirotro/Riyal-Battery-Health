@@ -1,0 +1,26 @@
+# Gradle & Android build artifacts
+.gradle/
+.kotlin/
+build/
+app/build/
+local.properties
+*.iml
+.idea/
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Rust build artifacts (compiled .so libs stay in app/src/main/jniLibs/)
+riyal-core/target/
+
+# Signing keys & generated APKs
+*.jks
+*.keystore
+*.apk
+*.aab
+*.idsig
+*.apks
+
+# OS / temporary files
+.DS_Store
+Thumbs.db

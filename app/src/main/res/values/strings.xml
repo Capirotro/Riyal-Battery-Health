@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Riyal Battery Health</string>
+    <string name="channel_monitor_name">Battery Monitor</string>
+    <string name="channel_monitor_desc">Ongoing live battery stats and session tracking</string>
+    <string name="channel_alerts_name">Battery Care Alerts</string>
+    <string name="channel_alerts_desc">Alerts for target charge limit, high temperature, and low battery</string>
+    <string name="channel_pair_name">Wireless ADB Pairing</string>
+    <string name="channel_pair_desc">Inline notification prompt for Wireless Debugging pairing code</string>
+    <string name="widget_battery_label">Riyal Battery Health</string>
+    <string name="widget_temp_label">Riyal Temperature</string>
+    <string name="widget_power_label">Riyal Power (W)</string>
+    <string name="widget_voltage_label">Riyal Voltage</string>
+    <string name="widget_status_label">Riyal Status Strip</string>
+    <string name="widget_apps_label">Riyal Active Apps</string>
+</resources>
